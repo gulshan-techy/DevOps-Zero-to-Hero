@@ -1,8 +1,19 @@
-# An argument is the keyword written after file name Ex. ./argument.sh Linux Scripting Cloud DevOps these are the four arguments
+#!/bin/bash
 
-eho "The 0th argument is $0"
-eho "The 1st argument is $1"
-eho "The 2nd argument is $2"
-eho "The 3rd argument is $3"
+# Command-line arguments are the values passed after the script name.
+# Example:
+# ./argument.sh Linux Scripting Cloud DevOps
+# Here:
+# $0 = script name
+# $1 = Linux
+# $2 = Scripting
+# $3 = Cloud
+# $4 = DevOps
 
-echo "Total Number of Arguments are $#"
+echo "Script Name      : $0"
+echo "First Argument   : $1"
+echo "Second Argument  : $2"
+echo "Third Argument   : $3"
+
+echo "Total Arguments  : $#"
+echo "All Arguments    : $@"
