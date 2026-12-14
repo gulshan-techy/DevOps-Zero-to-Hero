@@ -1,14 +1,18 @@
-total = 0
-product = 1
+#!/bin/bash
 
-for i in range(5):
-    num = int(input("Enter a number: "))
-    
-    total += num
-    product *= num
+total=0
+product=1
 
-average = total / 5
+for i in {1..5}
+do
+    read -p "Enter a number: " num
 
-print("\nSum =", total)
-print("Average =", average)
-print("Product =", product)
+    total=$((total + num))
+    product=$((product * num))
+done
+
+average=$((total / 5))
+
+echo "Sum = $total"
+echo "Average = $average"
+echo "Product = $product"
