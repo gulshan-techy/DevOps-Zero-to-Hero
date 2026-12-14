@@ -1,33 +1,40 @@
-balance = 10000
+#!/bin/bash
 
-while True:
-    print("\n1. Check Balance")
-    print("2. Deposit Money")
-    print("3. Withdraw Money")
-    print("4. Exit")
+balance=10000
 
-    choice = int(input("Enter your choice: "))
+while true
+do
+    echo
+    echo "1. Check Balance"
+    echo "2. Deposit Money"
+    echo "3. Withdraw Money"
+    echo "4. Exit"
 
-    if choice == 1:
-        print("Current Balance =", balance)
+    read -p "Enter your choice: " choice
 
-    elif choice == 2:
-        amount = int(input("Enter deposit amount: "))
-        balance += amount
-        print("Deposit Successful!")
+    if [ "$choice" -eq 1 ]; then
+        echo "Current Balance = $balance"
 
-    elif choice == 3:
-        amount = int(input("Enter withdrawal amount: "))
-        
-        if amount <= balance:
-            balance -= amount
-            print("Withdrawal Successful!")
-        else:
-            print("Insufficient Balance!")
+    elif [ "$choice" -eq 2 ]; then
+        read -p "Enter deposit amount: " amount
+        balance=$((balance + amount))
+        echo "Deposit Successful!"
 
-    elif choice == 4:
-        print("Thank you for using ATM")
+    elif [ "$choice" -eq 3 ]; then
+        read -p "Enter withdrawal amount: " amount
+
+        if [ "$amount" -le "$balance" ]; then
+            balance=$((balance - amount))
+            echo "Withdrawal Successful!"
+        else
+            echo "Insufficient Balance!"
+        fi
+
+    elif [ "$choice" -eq 4 ]; then
+        echo "Thank you for using ATM"
         break
 
-    else:
-        print("Invalid Choice!")
+    else
+        echo "Invalid Choice!"
+    fi
+done
